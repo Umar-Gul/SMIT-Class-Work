@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance JavaScript</title>
+</head>
+<body>
+    <h2>10 May, 2025</h2>
+    <h2>Advance JavaScript</h2>
+    
+<h1 id="jsText">JAVASCRIPT</h1>
+<button onclick="toggleColor()">Toggle Color</button>
+
+<script>
+  const jsText = document.getElementById('jsText');
+
+  const colorChanger = {
+    set color(newColor) {
+      jsText.style.color = newColor;
+    },
+    get color() {
+      return jsText.style.color;
+    }
+  };
+
+  function toggleColor() {
+    if (colorChanger.color === 'red') {
+      colorChanger.color = 'blue';
+    } else {
+      colorChanger.color = 'red';
+    }
+  }
+</script>
+    <script src="/app.js"></script>
+</body>
+</html>

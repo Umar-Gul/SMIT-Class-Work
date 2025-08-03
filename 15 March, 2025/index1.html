@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>High Order, callback and clouser function</h2>
+    <script>
+      console.log("Hello this is about callback");
+      function myFirst() {
+        console.log("Hello");
+      }
+      function mySecond(callback) {
+        console.log("Goodbye");
+      }
+      const bothFunc = mySecond(myFirst())
+      mySecond();
+
+      function myCalculator(num1, num2, callback) {
+        let sum = num1 + num2;
+        return sum;
+      }
+      let result = myCalculator(12, 8, myFirst());
+      // myFirst(result)
+      console.log(result);
+
+      function func() {
+        console.log("I am from outer function");
+      }
+      function func2(action) {
+        action();
+        action();
+      }
+      let combined = func2(func);
+      console.log(combined);
+
+      //  =======> Map Function
+      const arr = [1, 2, 3, 4, 5];
+      const squar = arr.map((x) => x * x);
+      console.log("The square of X is :", squar);
+      const cube = arr.map((y) => y * y * y);
+      console.log("The cube of Y is :", cube);
+
+      // =====> Filter Function
+      const even = arr.filter((num) => num % 2 === 0);
+      console.log("The even number is :", even);
+
+      // =====> Reduce Function
+      const sum = arr.reduce((acc, curr) => acc + curr, 3);
+      console.dir(sum);
+      console.log(sum);
+
+      //  =======> closure
+
+      function outerFunction() {
+        const outerVariable = "I am outside!";
+
+        function innerFunction() {
+          return console.log(outerVariable);
+        }
+
+        return innerFunction;
+      }
+
+      const closureExample = outerFunction();
+      console.log(closureExample);
+
+      // closureExample();
+
+      function counter() {
+        let count = 0;
+        return function () {
+          count++;
+          console.log("Count is :", count);
+        };
+      }
+      const increment = counter();
+      increment();
+      increment();
+      increment();
+      increment();
+    </script>
+  </body>
+</html>

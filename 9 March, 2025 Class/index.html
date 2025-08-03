@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>9 March, 2025</h2>
+
+    <h3>TDZ</h3>
+    <h3>Objects</h3>
+    <h3>High Order Function</h3>
+
+    <script>
+      // TDZ
+      // console.log(a);
+      let a = 10;
+      console.log(a);
+      console.log("Umar Gul");
+      function hello() {
+        // console.log(c);
+        let c = 12;
+        console.log(c);
+        console.log(a);
+      }
+      hello();
+
+      // REGULAR Function
+      // ANONOUS Function
+
+      // OBJECTS IN JS
+
+      const data = [
+        {
+          Fname: "Umar",
+          Lname: "Gul",
+          Add: "Peshawar",
+          age: 21,
+          dateofbitrh: "2 03 2003",
+          isStudent: true,
+          isEnrolles: false,
+          phoneNo: "03075484089",
+          stipend: 500,
+          subjects: {
+            english: "60",
+            Maths: "80",
+          },
+
+          greet: function () {
+            console.log("Umar Gul");
+          },
+          // console.log(data);
+        },
+
+        {
+          name: "Umar ",
+          fatherName: "Said Wali",
+          cnic: "2130163143566",
+          course: "WEB AND APP",
+          batch: 3,
+          section: "B",
+        },
+      ];
+
+      for (let i = 0; i < data.length; i++) {
+        console.log(data[i].fatherName);
+        console.log(data[i].Fname);
+      }
+      console.log(data);
+      // console.log(data.Fname)
+      // console.log(data.Lname)
+      // console.log(data["age"])
+
+      data.isEnrolles = true;
+      // console.log(data);
+      data.subjects.coding = "javaScript";
+
+      const studentCopy = data;
+      studentCopy.batch = 4;
+      console.log(studentCopy);
+    </script>
+  </body>
+</html>

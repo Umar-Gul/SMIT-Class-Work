@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <h2>Advance javaScript</h2>
+    <h2>Distructing of Array and Object</h2>
+    <script>
+      // Distructing of Array
+      const arr = [1, 2, 3, 4, 5, [6, 7]];
+      const [one, , three, four, five, [six, seven]] = arr;
+      console.log(one, three, four, five, six, seven);
+      // const [one, , three, ...five] = arr;
+      console.log(one, three, five);
+
+      const array = [1, 2, 3, 4];
+      let [first, second, third, fourth, fifth = 25] = array;
+      console.log(first, second, third, fourth, fifth);
+
+      // Object Distructoring
+      const person = {
+        fullName: "Umar Gul",
+        age: 25,
+        address: {
+          city: "Peshawar",
+          state: "Pakistan",
+        },
+        contact: ({ jazz, ufone } = { jazz: "JAZZ", ufone: "UFONE" }),
+      };
+
+      const { fullName, age, address, city = "Parachinar" } = person;
+      console.log(
+        "Name:",
+        fullName,
+        ",age:",
+        age,
+        "address:",
+        city,
+        address.city,
+        address.state,
+        jazz,
+        ufone
+      );
+
+      // Defoult Parameter
+      const greet = (message) => console.log(message);
+      greet("Hello World");
+
+      const func = ([a, b, c] = [11, 22, 33]) => {
+        console.log(a, b, c);
+      };
+      func([44, 55, 66]);
+      func();
+
+      const greets = ({fullName = 'Umar', age = 25} = {}) => {
+        console.log(fullName, age);
+        
+      }
+      greets()
+      greets({fullName:'GulKhan', age:22
+        
+      })
+
+
+    </script>
+  </body>
+</html>

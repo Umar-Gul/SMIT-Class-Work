@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fetch User Data</title>
+  <style>
+    input {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Enter User ID</h2>
+  <input type="number" id="userId" placeholder="Enter user ID" />
+  <button onclick="getUserData()">Get User</button>
+
+  <div id="userData" style="margin-top: 20px;"></div>
+
+  <script>
+    function getUserData() {
+      const userId = document.getElementById('userId').value;
+      const userDataDiv = document.getElementById('userData');
+
+      if (!userId) {
+        
+        userDataDiv.innerHTML = '<p style="color: red;">Please enter a user ID.</p>';
+        return;
+      }
+
+      userDataDiv.innerHTML = '<p>Loading user data...</p>';
+
+      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('User not found');
+          }
+          return response.json();
+        })
+        .then(user => {
+          userDataDiv.innerHTML = `
+            <h3>User Info:</h3>
+            <form>
+              <label>Name:</label>
+              <input type="text" value="${user.name}" />
+
+              <label>Email:</label>
+              <input type="email" value="${user.email}" />
+
+              <label>Phone:</label>
+              <input type="text" value="${user.phone}" />
+
+              <label>Website:</label>
+              <input type="text" value="${user.website}" />
+              <label>City:</label>
+              <input type="text" value="${user.address.city}" />
+            </form>
+              <label>Zip Code:</label>
+              <input type="text" value="${user.address.zipcode}" />
+            </form>
+          `;
+        })
+        .catch(error => {
+          userDataDiv.innerHTML = `<p style="color: red;">${error.message}</p>`;
+        });
+    }
+  </script>
+</body>
+</html>

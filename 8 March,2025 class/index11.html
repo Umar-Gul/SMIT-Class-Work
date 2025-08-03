@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Double Spaces Checker</title>
+  <script>
+    function checkDoubleSpaces() {
+      var str = prompt("Enter some text");
+      var numChars = str.length;
+      var hasDoubleSpaces = false;
+
+      for (var i = 0; i < numChars - 1; i++) {
+        if (str[i] === " " && str[i + 1] === " ") {
+          hasDoubleSpaces = true;
+          break;
+        }
+      }
+
+      if (hasDoubleSpaces) {
+        alert("No double spaces!");
+      } else {
+        alert("No double spaces found.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <button onclick="checkDoubleSpaces()">Check for Double Spaces</button>
+</body>
+</html>
